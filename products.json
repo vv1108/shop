@@ -1,0 +1,5 @@
+[
+  { "id": "P01", "name": "머그컵", "price": 12000, "image": "./images/product-mug.jpg" },
+  { "id": "P02", "name": "파우치", "price": 18000, "image": "./images/product-pouch.jpg" },
+  { "id": "P03", "name": "노트", "price": 5000, "image": "./images/product-notebook.jpg" }
+]
