@@ -1,10 +1,14 @@
 import { filterProducts } from "./search.js";
+import { addItem, removeItem, setQuantity } from "./cart.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
 const toast = document.querySelector(".toast");
+const cartList = document.querySelector("#cart");
+const cartSummary = document.querySelector("#summary");
+const state = { cart: [] };
 
 const formatPrice = (price) => `${new Intl.NumberFormat("ko-KR").format(price)}원`;
 
@@ -41,8 +45,9 @@ function createProductCard(product) {
   const addButton = document.createElement("button");
   addButton.className = "add-button";
   addButton.type = "button";
+  addButton.dataset.productId = product.id;
   addButton.dataset.productName = product.name;
-  addButton.textContent = `담기`;
+  addButton.textContent = `${product.name} 담기`;
 
   bottom.append(price, addButton);
   info.append(id, name, bottom);
@@ -60,6 +65,8 @@ function renderProducts(productsToRender) {
 }
 
 async function loadProducts() {
+  let toastTimer;
+
   try {
     const response = await fetch("./products.json");
     if (!response.ok) {
@@ -85,7 +92,72 @@ async function loadProducts() {
     const searchInput = document.querySelector("#search");
     const resetButton = document.querySelector("#reset");
 
+    function renderCart() {
+      const cartRows = state.cart.map((item) => {
+        const product = originalProducts.find((product) => product.id === item.productId);
+        const row = document.createElement("li");
+
+        const productInfo = document.createElement("p");
+        productInfo.textContent = `${product.name} · ${formatPrice(product.price)}`;
+
+        const quantityLabel = document.createElement("label");
+        const quantityInput = document.createElement("input");
+        quantityInput.id = `cart-quantity-${product.id}`;
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.max = "99";
+        quantityInput.step = "1";
+        quantityInput.value = String(item.quantity);
+        quantityLabel.htmlFor = quantityInput.id;
+        quantityLabel.textContent = `${product.name} 수량`;
+        quantityInput.addEventListener("change", () => {
+          update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = `${product.name} 삭제`;
+        removeButton.addEventListener("click", () => {
+          update(() => removeItem(state.cart, item.productId));
+        });
+
+        row.append(productInfo, quantityLabel, quantityInput, removeButton);
+        return row;
+      });
+
+      cartList.replaceChildren(...cartRows);
+      cartSummary.textContent =
+        state.cart.length === 0 ? "장바구니가 비어 있습니다." : "";
+
+      const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = String(itemCount);
+      cartLink.setAttribute("aria-label", `장바구니, ${itemCount}개`);
+    }
+
+    function update(change) {
+      try {
+        state.cart = change();
+      } catch (error) {
+        if (!(error instanceof RangeError)) {
+          console.error("장바구니를 변경하는 중 오류가 발생했습니다.", error);
+          throw error;
+        }
+
+        showMessage(
+          `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`,
+          "error-message"
+        );
+        renderCart();
+        return false;
+      }
+
+      showMessage("");
+      renderCart();
+      return true;
+    }
+
     renderProducts(originalProducts);
+    renderCart();
 
     searchInput.addEventListener("input", () => {
       const filteredProducts = filterProducts(originalProducts, searchInput.value);
@@ -102,27 +174,23 @@ async function loadProducts() {
       showMessage("");
       renderProducts(originalProducts);
     });
+
+    productList.addEventListener("click", (event) => {
+      const button = event.target.closest(".add-button");
+      if (!button) return;
+
+      const added = update(() => addItem(state.cart, button.dataset.productId, 1));
+      if (!added) return;
+
+      toast.textContent = `${button.dataset.productName}을(를) 장바구니에 담았어요.`;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    });
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
     showMessage("상품 데이터를 불러오지 못했습니다.", "error-message");
   }
 }
-
-let itemCount = 0;
-let toastTimer;
-
-productList.addEventListener("click", (event) => {
-  const button = event.target.closest(".add-button");
-  if (!button) return;
-
-  itemCount += 1;
-  cartCount.textContent = String(itemCount);
-  cartLink.setAttribute("aria-label", `장바구니, ${itemCount}개`);
-  toast.textContent = `${button.dataset.productName}을(를) 장바구니에 담았어요.`;
-  toast.classList.add("is-visible");
-
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
-});
 
 loadProducts();
