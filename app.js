@@ -47,7 +47,7 @@ function createProductCard(product) {
   addButton.type = "button";
   addButton.dataset.productId = product.id;
   addButton.dataset.productName = product.name;
-  addButton.textContent = `${product.name} 담기`;
+  addButton.textContent = `담기`;
 
   bottom.append(price, addButton);
   info.append(id, name, bottom);
@@ -116,7 +116,7 @@ async function loadProducts() {
 
         const removeButton = document.createElement("button");
         removeButton.type = "button";
-        removeButton.textContent = `${product.name} 삭제`;
+        removeButton.textContent = `삭제`;
         removeButton.addEventListener("click", () => {
           update(() => removeItem(state.cart, item.productId));
         });
