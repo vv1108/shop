@@ -69,6 +69,10 @@ a {
   color: #b66b4c;
 }
 
+#count {
+  color: var(--muted);
+}
+
 .cart-link {
   display: inline-flex;
   align-items: center;
