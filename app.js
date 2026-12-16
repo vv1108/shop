@@ -4,6 +4,7 @@ import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
 const toast = document.querySelector(".toast");
@@ -63,6 +64,7 @@ function showMessage(text, className = "") {
 
 function renderProducts(productsToRender) {
   productList.replaceChildren(...productsToRender.map(createProductCard));
+  count.textContent = `상품 ${productsToRender.length}개`;
 }
 
 async function loadProducts() {
