@@ -1,5 +1,6 @@
 import { filterProducts } from "./search.js";
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -89,6 +90,12 @@ async function loadProducts() {
       showMessage("");
     }
 
+    const restoredCart = loadCart(localStorage, originalProducts);
+    state.cart = restoredCart.cart;
+    if (restoredCart.warning) {
+      showMessage(restoredCart.warning, "error-message");
+    }
+
     const searchInput = document.querySelector("#search");
     const resetButton = document.querySelector("#reset");
 
@@ -153,6 +160,7 @@ async function loadProducts() {
         return false;
       }
 
+      saveCart(localStorage, state.cart);
       showMessage("");
       renderCart();
       return true;
