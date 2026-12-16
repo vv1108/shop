@@ -20,6 +20,18 @@ backToTopButton.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior });
 });
 
+function updateBackToTopVisibility() {
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  backToTopButton.classList.toggle(
+    "is-visible",
+    scrollableHeight > 0 && window.scrollY >= scrollableHeight / 2
+  );
+}
+
+window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+window.addEventListener("resize", updateBackToTopVisibility);
+updateBackToTopVisibility();
+
 function createProductCard(product) {
   const card = document.createElement("li");
   card.className = "product-card";
@@ -138,6 +150,7 @@ async function loadProducts() {
 
     renderProducts(originalProducts);
     renderCartCount();
+    updateBackToTopVisibility();
 
     if (window.location.hash === "#products") {
       productList.scrollIntoView({ block: "start" });

@@ -20,6 +20,18 @@ backToTopButton.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior });
 });
 
+function updateBackToTopVisibility() {
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  backToTopButton.classList.toggle(
+    "is-visible",
+    scrollableHeight > 0 && window.scrollY >= scrollableHeight / 2
+  );
+}
+
+window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+window.addEventListener("resize", updateBackToTopVisibility);
+updateBackToTopVisibility();
+
 function showMessage(text) {
   cartMessage.textContent = text;
 }
@@ -69,6 +81,7 @@ function renderCart() {
   const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
   cartCount.textContent = String(itemCount);
   cartLink.setAttribute("aria-label", `장바구니, ${itemCount}개`);
+  updateBackToTopVisibility();
 }
 
 function update(change) {
