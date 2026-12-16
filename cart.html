@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>장바구니 | 바람상점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./cart-page.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="바람상점 홈">바람상점<span>.</span></a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="./index.html#products">상품</a>
+        <a href="./index.html#story">우리 이야기</a>
+      </nav>
+      <a class="cart-link" href="./cart.html" aria-current="page" aria-label="장바구니, 0개">
+        장바구니 <span class="cart-count" aria-hidden="true">0</span>
+      </a>
+    </header>
+
+    <main class="cart-page">
+      <div class="cart-page-heading">
+        <p class="eyebrow">YOUR BAG</p>
+        <h1>장바구니</h1>
+        <p>담은 상품과 주문 금액을 확인해 주세요.</p>
+      </div>
+      <section class="cart-page-content" aria-label="장바구니 상품">
+        <p id="cart-message" class="cart-page-message" role="status"></p>
+        <ul id="cart"></ul>
+        <p id="cart-empty" class="cart-empty" hidden>장바구니가 비어 있습니다.</p>
+        <p id="summary"></p>
+        <div class="cart-page-actions">
+          <a class="primary-link" href="./index.html#products-section">쇼핑 계속하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="./index.html">바람상점<span>.</span></a>
+      <p>작은 물건으로 일상에 산뜻한 바람을.</p>
+      <span>© 2026 바람상점</span>
+    </footer>
+    <button class="back-to-top" type="button" aria-label="맨 위로 이동">↑</button>
+  </body>
+</html>

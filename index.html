@@ -12,10 +12,10 @@
     <header class="site-header">
       <a class="brand" href="#" aria-label="바람상점 홈">바람상점<span>.</span></a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#products-section">상품</a>
+        <a href="#products">상품</a>
         <a href="#story">우리 이야기</a>
       </nav>
-      <a class="cart-link" href="#products-section" aria-label="장바구니, 0개">
+      <a class="cart-link" href="./cart.html" aria-label="장바구니, 0개">
         장바구니 <span class="cart-count" aria-hidden="true">0</span>
       </a>
     </header>
@@ -26,20 +26,49 @@
           <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
           <h1>바람상점</h1>
           <p class="hero-description">매일의 순간에 기분 좋은 바람을 더하는<br>작고 다정한 물건들을 만나보세요.</p>
-          <a class="primary-link" href="#products-section">상품 구경하기 <span aria-hidden="true">→</span></a>
+          <a class="primary-link" href="#products">상품 구경하기 <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
           <div class="art-label">오늘도<br>산뜻하게</div>
-          <div class="art-leaf leaf-one"></div>
-          <div class="art-leaf leaf-two"></div>
-          <div class="art-leaf leaf-three"></div>
+          <svg class="hero-item hero-item--mug" viewBox="0 0 120 110" focusable="false">
+            <path d="M84 37h10a14 14 0 0 1 0 28H87" fill="none" stroke="#c9b99d" stroke-width="10" stroke-linecap="round"/>
+            <path d="M23 27h66l-6 62c-.7 7-6 12-13 12H43c-7 0-12-5-13-12z" fill="#f1e7d6" stroke="#c9b99d" stroke-width="2"/>
+            <ellipse cx="56" cy="28" rx="33" ry="10" fill="#ded0b8"/>
+            <ellipse cx="56" cy="29" rx="27" ry="6.5" fill="#79543d"/>
+            <path d="M37 49c2 15 1 25 4 38" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+          </svg>
+          <svg class="hero-item hero-item--pouch" viewBox="0 0 120 90" focusable="false">
+            <path d="M13 26q1-8 10-8l76 5q9 1 8 10l-5 38q-1 8-10 8l-67-5q-9-1-8-10z" fill="#45654e" stroke="#304b39" stroke-width="2"/>
+            <path d="m18 27 86 5" fill="none" stroke="#c4a86d" stroke-width="4" stroke-linecap="round"/>
+            <path d="m23 33 77 4" fill="none" stroke="#78917a" stroke-width="1.5" opacity=".8"/>
+            <path d="M91 31l8 1-1 10-6-.5z" fill="#d5ba7b" stroke="#a78b52" stroke-width="1"/>
+            <path d="m24 43-3 24m77-26-3 25" fill="none" stroke="#284431" stroke-width="1.5" opacity=".55"/>
+          </svg>
+          <svg class="hero-item hero-item--notebook" viewBox="0 0 90 120" focusable="false">
+            <path d="m19 9 52 7q6 1 5 7l-9 85q-1 6-7 5l-48-7q-6-1-5-7l9-84q1-7 7-6z" fill="#f2eadc" stroke="#b5a98f" stroke-width="2"/>
+            <path d="m23 12-9 88 11 2 9-88z" fill="#718574"/>
+            <path d="m40 30 25 3m-26 8 23 3m-24 8 21 3" fill="none" stroke="#d1c5af" stroke-width="2" stroke-linecap="round"/>
+            <path d="m35 18 31 4" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+          </svg>
           <div class="art-ground"></div>
         </div>
-        <span class="hero-note" aria-hidden="true">little things, lovely days</span>
       </section>
 
       <section class="products-section" id="products-section">
+        <aside class="promotion-banner" aria-labelledby="promotion-title">
+          <div class="promotion-copy">
+            <p class="promotion-eyebrow">YEAR-END OFFER · 12.16 — 12.31</p>
+            <h2 id="promotion-title">Good Bye 2026</h2>
+            <p class="promotion-offer">전 상품 10% 할인</p>
+            <p class="promotion-period">2026.12.16 — 12.31</p>
+          </div>
+          <div class="promotion-snow" aria-hidden="true">
+            <span class="promotion-snow-pine promotion-snow-pine--back"></span>
+            <span class="promotion-snow-pine promotion-snow-pine--front"></span>
+            <span class="promotion-snow-hill"></span>
+          </div>
+        </aside>
         <div class="section-heading">
           <div>
             <p class="eyebrow">SMALL JOYS, EVERY DAY</p>
@@ -55,11 +84,6 @@
         <p id="message" class="loading-message" role="status">상품을 불러오고 있어요...</p>
         <p id="count"></p>
         <ul id="products" class="products"></ul>
-        <div class="cart-section">
-          <h2>장바구니</h2>
-          <ul id="cart"></ul>
-          <p id="summary"></p>
-        </div>
       </section>
     </main>
 
@@ -69,5 +93,6 @@
       <span>© 2026 바람상점</span>
     </footer>
     <div class="toast" role="status" aria-live="polite"></div>
+    <button class="back-to-top" type="button" aria-label="맨 위로 이동">↑</button>
   </body>
 </html>
