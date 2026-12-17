@@ -8,7 +8,7 @@
 
 ## 📌 프로젝트 소개
 
-**바람상점**은 상품 목록, 검색, 장바구니 기능을 실습하는 교육용 쇼핑몰입니다. 실제 결제 기능은 없으며 개인정보를 저장하지 않습니다.
+**바람상점**은 일상에 따뜻함과 편리함을 더하는 생활 소품을 소개하는 교육용 쇼핑몰 웹사이트입니다. 심플하고 감성적인 디자인으로 편안한 쇼핑 경험을 제공하며, 상품 목록을 살펴보고 상품을 검색해 장바구니에 담아 관리하는 기능을 실습할 수 있습니다. 실제 결제 기능은 없으며 개인정보를 저장하지 않습니다.
 
 <br>
 
@@ -118,7 +118,6 @@ npm.cmd test
 
 <br>
 
----
 
 ## 🛠️ 주요 기능
 
@@ -292,13 +291,27 @@ npm.cmd test
 
 <br>
 
----
 
 ## 📂 프로젝트 구조
 
 ```text
 shop/
 │
+├── docs/
+    ├── 비밀값_점검표.md
+    └── 장애보고서_v2.md
+├── images/
+    ├── main.png
+    ├── event.png
+    ├── products.png
+    ├── product-mug.jpg
+    ├── product-notebook.jpg
+    ├── product-pouch.jpg
+    └── cart.png
+├── tests/
+    ├── cart.test.mjs
+    ├── search.test.mjs
+    └── storage.test.mjs
 ├── index.html
 ├── cart.html
 ├── README.md
@@ -309,21 +322,45 @@ shop/
 ├── products.json
 ├── search.js
 ├── storage.js
-├── style.css
-└── images/
-    ├── main.png
-    ├── event.png
-    ├── products.png
-    ├── product-mug.jpg
-    ├── product-notebook.jpg
-    ├── product-pouch.jpg
-    └── cart.png
+└── style.css
+
 
 ```
-
 <br>
 
----
+## 📁 파일 역할
+
+| 파일 | 역할 |
+|---|---|
+| `.env.example` | 환경 변수 설정 예시를 제공합니다. |
+| `.github/copilot-instructions.md` | Copilot을 위한 저장소별 작업 지침을 정의합니다. |
+| `.github/workflows/ci.yml` | GitHub Actions에서 테스트와 배포 작업을 실행합니다. |
+| `.gitignore` | Git에서 제외할 파일과 경로를 지정합니다. |
+| `README.md` | 프로젝트 소개, 실행 방법, 기능 및 파일 정보를 안내합니다. |
+| `app.js` | 상품 목록 표시, 검색, 장바구니 담기 동작을 처리합니다. |
+| `cart-page.js` | 장바구니 페이지의 상품 표시와 수량·삭제 동작을 처리합니다. |
+| `cart.html` | 장바구니 페이지의 HTML 구조를 정의합니다. |
+| `cart.js` | 장바구니 상품 변경과 금액 계산 로직을 제공합니다. |
+| `docs/비밀값_점검표.md` | 저장소의 비밀값 점검 항목과 결과를 기록합니다. |
+| `docs/장애보고서_v2.md` | v2 수량 입력 장애의 증상, 원인, 조치 및 재검증 내용을 기록합니다. |
+| `images/cart.png` | 장바구니 페이지 미리보기 이미지입니다. |
+| `images/event.png` | 할인 행사 배너 미리보기 이미지입니다. |
+| `images/main.png` | 메인 페이지 미리보기 이미지입니다. |
+| `images/product-mug.jpg` | 머그컵 상품 이미지입니다. |
+| `images/product-notebook.jpg` | 노트 상품 이미지입니다. |
+| `images/product-pouch.jpg` | 파우치 상품 이미지입니다. |
+| `images/products.png` | 상품 목록 미리보기 이미지입니다. |
+| `index.html` | 메인 페이지의 HTML 구조를 정의합니다. |
+| `package.json` | 프로젝트 메타데이터와 실행·테스트 명령을 정의합니다. |
+| `products.json` | 상품 목록과 상품 정보를 저장합니다. |
+| `search.js` | 상품명 검색 및 필터링 로직을 제공합니다. |
+| `storage.js` | 브라우저 저장소에서 장바구니를 불러오고 저장합니다. |
+| `style.css` | 메인 페이지와 장바구니의 화면 스타일을 정의합니다. |
+| `tests/cart.test.mjs` | 장바구니 변경 및 금액 계산을 테스트합니다. |
+| `tests/search.test.mjs` | 상품 검색 기능을 테스트합니다. |
+| `tests/storage.test.mjs` | 장바구니 저장·복원 기능을 테스트합니다. |
+
+<br>
 
 ## 📄 페이지별 구성
 
@@ -359,8 +396,6 @@ shop/
 
 <br>
 
----
-
 ## 📋 개발 진행 현황
 
 ### ✅ 구현된 기능
@@ -393,8 +428,6 @@ shop/
 - [ ] 할인 행사 금액 적용 여부 확인
 
 <br>
-
----
 
 ## 🚀 향후 개발 계획
 
@@ -429,8 +462,6 @@ shop/
 
 <br>
 
----
-
 ## 👥 프로젝트 정보
 
 | 항목 | 내용 |
@@ -445,8 +476,6 @@ shop/
 | 개발 방식 | GitHub Copilot 기반 바이브코딩 |
 
 <br>
-
----
 
 ## 🌿 브랜드 소개
 
