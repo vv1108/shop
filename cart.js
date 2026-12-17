@@ -52,6 +52,7 @@ export function toLines(cart, products) {
       productId: item.productId,
       name: product.name,
       price: product.price,
+      originalPrice: product.originalPrice ?? product.price,
       qty: item.quantity
     };
   });
@@ -74,14 +75,16 @@ export function shippingFee(subtotal) {
 }
 
 export function summarize(cart, products) {
-  const subtotal = total(toLines(cart, products));
-  const discount = 0;
-  const shipping = shippingFee(subtotal);
+  const lines = toLines(cart, products);
+  const subtotal = total(lines.map((line) => ({ price: line.originalPrice, qty: line.qty })));
+  const discountedSubtotal = total(lines);
+  const discount = subtotal - discountedSubtotal;
+  const shipping = shippingFee(discountedSubtotal);
 
   return {
     subtotal,
     discount,
     shipping,
-    payable: subtotal - discount + shipping
+    payable: discountedSubtotal + shipping
   };
 }

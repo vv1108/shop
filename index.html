@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f7f2">
+    <meta name="theme-color" content="#FBF6EF">
     <title>바람상점 | 일상에 산뜻한 바람</title>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="바람상점 홈">바람상점<span>.</span></a>
+      <a class="brand" href="#" aria-label="바람상점 홈"><img src="./images/logo.png" alt=""></a>
       <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#story">바람상점</a>
         <a href="#products">상품</a>
-        <a href="#story">우리 이야기</a>
       </nav>
       <a class="cart-link" href="./cart.html" aria-label="장바구니, 0개">
         장바구니 <span class="cart-count" aria-hidden="true">0</span>
@@ -21,37 +21,145 @@
     </header>
 
     <main>
-      <section class="hero" id="story">
-        <div class="hero-copy">
-          <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
-          <h1>바람상점</h1>
-          <p class="hero-description">매일의 순간에 기분 좋은 바람을 더하는<br>작고 다정한 물건들을 만나보세요.</p>
-          <a class="primary-link" href="#products">상품 구경하기 <span aria-hidden="true">→</span></a>
+      <section class="hero">
+        <div
+          class="hero-scene"
+          role="img"
+          aria-label="혼자 사는 공간에서 머그컵으로 차를 마시고 노트에 기록하는 장면을 그린 애니메이션입니다."
+        >
+          <svg
+            class="hero-scene-art"
+            viewBox="0 0 1600 660"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="room-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FBF6EF"/>
+                <stop offset="1" stop-color="#EFF3EC"/>
+              </linearGradient>
+              <linearGradient id="window-light" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#EFF3EC"/>
+                <stop offset="0.5" stop-color="#FBF6EF"/>
+                <stop offset="1" stop-color="#BBCDB0"/>
+              </linearGradient>
+              <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FBF6EF" stop-opacity="0.58"/>
+                <stop offset="1" stop-color="#FBF6EF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="wood" x1="0" y1="0" x2="0.1" y2="1">
+                <stop offset="0" stop-color="#C7B596"/>
+                <stop offset="1" stop-color="#A99270"/>
+              </linearGradient>
+              <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#EFF3EC"/>
+                <stop offset="0.45" stop-color="#FFFCF8"/>
+                <stop offset="1" stop-color="#FBF6EF"/>
+              </linearGradient>
+              <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+                <feGaussianBlur stdDeviation="12"/>
+              </filter>
+            </defs>
+
+            <rect width="1600" height="660" fill="url(#room-wall)"/>
+            <path d="M0 465H1600V660H0Z" fill="#FBF6EF"/>
+            <path class="daylight" d="M200 390 800 390 1250 570 250 570Z" fill="url(#sunbeam)"/>
+
+            <rect x="150" y="58" width="590" height="360" rx="12" fill="#FFFCF8" stroke="#FBF6EF" stroke-width="18"/>
+            <rect x="166" y="74" width="558" height="328" rx="3" fill="url(#window-light)"/>
+            <circle cx="266" cy="151" r="52" fill="#E8D6AE" opacity="0.78"/>
+            <path d="M166 300Q270 225 376 300T586 294T724 276V402H166Z" fill="#BBCDB0" opacity="0.72"/>
+            <path d="M166 344Q290 280 410 348T650 335T724 320V402H166Z" fill="#9AA98D" opacity="0.52"/>
+            <path d="M443 74V402M166 238H724" stroke="#FFFCF8" stroke-width="14"/>
+            <path d="M136 58Q122 214 150 418M754 58Q780 242 740 418" fill="none" stroke="#EFF3EC" stroke-width="34" opacity="0.92"/>
+
+            <path d="M100 443Q790 408 1510 442L1550 477Q815 452 66 486Z" fill="url(#wood)"/>
+            <path d="M285 472 337 473 318 652 272 652ZM1350 468 1400 469 1430 652 1384 652Z" fill="#98876B"/>
+            <path d="M90 477Q800 451 1540 474" fill="none" stroke="#D8C6A2" stroke-width="5" opacity="0.62"/>
+            <ellipse cx="860" cy="496" rx="380" ry="34" fill="#3b3429" opacity="0.2" filter="url(#soft-shadow)"/>
+
+            <g class="plant" aria-hidden="true">
+              <path d="M1370 414Q1348 319 1317 259M1370 414Q1395 314 1453 251M1370 414Q1364 298 1377 211" fill="none" stroke="#7E8E75" stroke-width="9" stroke-linecap="round"/>
+              <g class="plant-leaf plant-leaf--one">
+                <path d="M1320 309Q1267 287 1275 237Q1328 245 1332 294Z" fill="#BBCDB0"/>
+              </g>
+              <g class="plant-leaf plant-leaf--two">
+                <path d="M1402 320Q1454 276 1495 302Q1469 349 1412 344Z" fill="#A7B89A"/>
+              </g>
+              <g class="plant-leaf plant-leaf--three">
+                <path d="M1368 273Q1328 223 1350 180Q1399 211 1390 264Z" fill="#87977C"/>
+              </g>
+              <g class="plant-leaf plant-leaf--four">
+                <path d="M1393 270Q1414 207 1467 204Q1463 260 1402 286Z" fill="#C5D2BA"/>
+              </g>
+              <path d="M1335 405H1407L1395 490Q1372 509 1348 490Z" fill="#BBCDB0"/>
+              <path d="M1340 418H1402" stroke="#EFF3EC" stroke-width="7" opacity="0.86"/>
+            </g>
+
+            <g class="notebook" transform="rotate(-7 1010 445)">
+              <rect x="876" y="402" width="278" height="114" rx="8" fill="#87977C"/>
+              <rect x="889" y="396" width="263" height="108" rx="6" fill="#FFFCF8"/>
+              <path d="M1020 398V501" stroke="#E6E4DA" stroke-width="3"/>
+              <path d="M1040 424H1125M1040 444H1114M1040 464H1124M914 425H992M914 445H990M914 465H980" fill="none" stroke="#E6E4DA" stroke-width="3" stroke-linecap="round"/>
+              <path class="write-line" d="M1042 424H1125M914 425H992" fill="none" stroke="#6D7D64" stroke-width="3" stroke-linecap="round"/>
+              <g class="writing-pen">
+                <path d="M1092 405 1107 394 1161 461 1146 472Z" fill="#A7B89A"/>
+                <path d="m1092 405 8-6 10 13-8 7Z" fill="#FBF6EF"/>
+                <path d="m1146 472 15-11-3 19-16 7Z" fill="#403F37"/>
+              </g>
+            </g>
+
+            <g class="mug">
+              <ellipse cx="766" cy="493" rx="79" ry="17" fill="#594a3b" opacity="0.24"/>
+              <path d="M806 371H829Q858 371 858 410T829 449H804" fill="none" stroke="#FBF6EF" stroke-width="17"/>
+              <path d="M696 356H813L802 473Q800 491 781 491H728Q709 491 707 473Z" fill="url(#mug)" stroke="#E6E4DA" stroke-width="3"/>
+              <ellipse cx="754" cy="357" rx="58" ry="13" fill="#EFF3EC"/>
+              <ellipse cx="754" cy="357" rx="46" ry="8" fill="#79543d"/>
+              <path d="M718 386Q721 422 719 456" fill="none" stroke="#FFFCF8" stroke-width="6" stroke-linecap="round" opacity="0.86"/>
+              <path class="steam steam--one" d="M728 332Q711 312 731 292T731 253" fill="none" stroke="#FFFCF8" stroke-width="7" stroke-linecap="round"/>
+              <path class="steam steam--two" d="M760 328Q778 308 760 287T766 250" fill="none" stroke="#FFFCF8" stroke-width="6" stroke-linecap="round"/>
+              <path class="steam steam--three" d="M789 334Q772 316 793 297T793 264" fill="none" stroke="#FFFCF8" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g class="pouch" transform="rotate(5 1200 455)">
+              <path d="M1162 421Q1164 411 1177 412L1295 420Q1307 421 1305 434L1296 487Q1294 498 1282 497L1168 489Q1155 488 1157 475Z" fill="#87977C" stroke="#75846B" stroke-width="4"/>
+              <path d="m1166 428 134 9" fill="none" stroke="#C5B28D" stroke-width="7" stroke-linecap="round"/>
+              <path d="m1180 440 99 7" fill="none" stroke="#BBCDB0" stroke-width="3" opacity="0.9"/>
+              <path d="M1278 435 1292 436 1290 451 1277 450Z" fill="#D6C7A7" stroke="#AA9B7C" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="hero-scene-caption" aria-hidden="true">
+            <span>SMALL THINGS, MY OWN WAY</span>
+            <p>혼자 사는 공간,<br>나답게 채우다</p>
+          </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="sun"></div>
-          <div class="art-label">오늘도<br>산뜻하게</div>
-          <svg class="hero-item hero-item--mug" viewBox="0 0 120 110" focusable="false">
-            <path d="M84 37h10a14 14 0 0 1 0 28H87" fill="none" stroke="#c9b99d" stroke-width="10" stroke-linecap="round"/>
-            <path d="M23 27h66l-6 62c-.7 7-6 12-13 12H43c-7 0-12-5-13-12z" fill="#f1e7d6" stroke="#c9b99d" stroke-width="2"/>
-            <ellipse cx="56" cy="28" rx="33" ry="10" fill="#ded0b8"/>
-            <ellipse cx="56" cy="29" rx="27" ry="6.5" fill="#79543d"/>
-            <path d="M37 49c2 15 1 25 4 38" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" opacity=".72"/>
-          </svg>
-          <svg class="hero-item hero-item--pouch" viewBox="0 0 120 90" focusable="false">
-            <path d="M13 26q1-8 10-8l76 5q9 1 8 10l-5 38q-1 8-10 8l-67-5q-9-1-8-10z" fill="#45654e" stroke="#304b39" stroke-width="2"/>
-            <path d="m18 27 86 5" fill="none" stroke="#c4a86d" stroke-width="4" stroke-linecap="round"/>
-            <path d="m23 33 77 4" fill="none" stroke="#78917a" stroke-width="1.5" opacity=".8"/>
-            <path d="M91 31l8 1-1 10-6-.5z" fill="#d5ba7b" stroke="#a78b52" stroke-width="1"/>
-            <path d="m24 43-3 24m77-26-3 25" fill="none" stroke="#284431" stroke-width="1.5" opacity=".55"/>
-          </svg>
-          <svg class="hero-item hero-item--notebook" viewBox="0 0 90 120" focusable="false">
-            <path d="m19 9 52 7q6 1 5 7l-9 85q-1 6-7 5l-48-7q-6-1-5-7l9-84q1-7 7-6z" fill="#f2eadc" stroke="#b5a98f" stroke-width="2"/>
-            <path d="m23 12-9 88 11 2 9-88z" fill="#718574"/>
-            <path d="m40 30 25 3m-26 8 23 3m-24 8 21 3" fill="none" stroke="#d1c5af" stroke-width="2" stroke-linecap="round"/>
-            <path d="m35 18 31 4" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-          </svg>
-          <div class="art-ground"></div>
+        <div class="hero-video">
+          <video
+            class="hero-video-player"
+            id="main-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="바람상점의 머그컵, 파우치, 노트 등 생활용품을 소개하는 영상"
+          >
+            <source
+              src="./videos/baram-main.mp4"
+              type="video/mp4"
+            >
+            브라우저에서 영상을 지원하지 않습니다.
+          </video>
+          <button
+            class="video-control"
+            id="video-control"
+            type="button"
+            aria-label="영상 일시정지"
+            hidden
+          >
+            ❚❚
+          </button>
         </div>
       </section>
 
@@ -62,11 +170,6 @@
             <h2 id="promotion-title">Good Bye 2026</h2>
             <p class="promotion-offer">전 상품 10% 할인</p>
             <p class="promotion-period">2026.12.16 — 12.31</p>
-          </div>
-          <div class="promotion-snow" aria-hidden="true">
-            <span class="promotion-snow-pine promotion-snow-pine--back"></span>
-            <span class="promotion-snow-pine promotion-snow-pine--front"></span>
-            <span class="promotion-snow-hill"></span>
           </div>
         </aside>
         <div class="section-heading">
@@ -85,12 +188,111 @@
         <p id="count"></p>
         <ul id="products" class="products"></ul>
       </section>
+
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <div class="reviews-heading">
+          <p class="reviews-eyebrow">BARAM SHOP · REVIEW</p>
+          <h2 id="reviews-title">일상에 작은 만족을 더한 이야기</h2>
+        </div>
+        <div class="reviews-carousel">
+          <ul class="reviews-track" id="reviews-track" aria-label="상품별 후기 예시" tabindex="0">
+            <li class="review-card">
+              <div class="review-media">
+                <img src="./images/review1.png" alt="햇살이 드는 테이블 위 머그컵" loading="lazy">
+              </div>
+              <div class="review-content">
+                <p class="review-rating"><span aria-label="예시 별점 5점">★★★★★</span></p>
+                <p class="review-quote">부드러운 색감이 공간에 잘 어울려요. 아침에 차 한 잔을 마시는 시간이 더 편안해졌어요.</p>
+                <div class="review-product">
+                  <img src="./images/product-mug.jpg" alt="" loading="lazy">
+                  <div><p>머그컵</p><span>P01 · 구매 후기 예시</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="review-card">
+              <div class="review-media">
+                <img src="./images/review2.png" alt="정돈된 파우치 상품 사진" loading="lazy">
+              </div>
+              <div class="review-content">
+                <p class="review-rating"><span aria-label="예시 별점 5점">★★★★★</span></p>
+                <p class="review-quote">자주 쓰는 작은 소지품을 한곳에 넣어두기 좋아요. 가방 안이 한결 깔끔해졌어요.</p>
+                <div class="review-product">
+                  <img src="./images/product-pouch.jpg" alt="" loading="lazy">
+                  <div><p>파우치</p><span>P02 · 구매 후기 예시</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="review-card">
+              <div class="review-media">
+                <img src="./images/review3.png" alt="햇살이 비치는 책상 위 노트" loading="lazy">
+              </div>
+              <div class="review-content">
+                <p class="review-rating"><span aria-label="예시 별점 5점">★★★★★</span></p>
+                <p class="review-quote">종이 질감이 좋아 하루의 할 일을 적고 싶어져요. 책상 위에 두어도 차분하게 잘 어울립니다.</p>
+                <div class="review-product">
+                  <img src="./images/product-notebook.jpg" alt="" loading="lazy">
+                  <div><p>노트</p><span>P03 · 구매 후기 예시</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="review-card">
+              <div class="review-media">
+                <img src="./images/review4.png" alt="원목 트레이 상품 사진" loading="lazy">
+              </div>
+              <div class="review-content">
+                <p class="review-rating"><span aria-label="예시 별점 5점">★★★★</span></p>
+                <p class="review-quote">책상 위 자주 쓰는 물건을 모아두니 공간이 정돈돼 보여요. 나무 색감도 마음에 들어요.</p>
+                <div class="review-product">
+                  <img src="./images/product-tray.png" alt="" loading="lazy">
+                  <div><p>트레이</p><span>P04 · 구매 후기 예시</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="review-card">
+              <div class="review-media">
+                <img src="./images/product-mug.jpg" alt="햇살이 드는 테이블 위 머그컵" loading="lazy">
+              </div>
+              <div class="review-content">
+                <p class="review-rating"><span aria-label="예시 별점 5점">★★★★★</span></p>
+                <p class="review-quote">손잡이가 편안하고 크기도 부담스럽지 않아 매일 사용하는 컵으로 잘 쓰고 있어요.</p>
+                <div class="review-product">
+                  <img src="./images/product-mug.jpg" alt="" loading="lazy">
+                  <div><p>머그컵</p><span>P01 · 구매 후기 예시</span></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <button class="reviews-control reviews-control--previous" type="button" aria-label="이전 후기 보기" data-review-direction="-1" aria-controls="reviews-track">‹</button>
+          <button class="reviews-control reviews-control--next" type="button" aria-label="다음 후기 보기" data-review-direction="1" aria-controls="reviews-track">›</button>
+        </div>
+      </section>
+
+      <section class="brand-story" id="story" aria-labelledby="brand-story-title">
+        <div class="brand-story-content">
+          <p class="brand-story-eyebrow">BARAM SHOP</p>
+          <h2 id="brand-story-title">바람상점</h2>
+          <p class="brand-story-description">
+            우리는 작은 공간에서 시작되는 변화에 주목합니다.<br>
+            공간의 효율성과 일상의 아름다움을 함께 고민하며 새로운 라이프스타일을 제안합니다.
+          </p>
+          <a class="brand-story-link" href="./about.html">브랜드 스토리</a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="#">바람상점<span>.</span></a>
-      <p>작은 물건으로 일상에 산뜻한 바람을.</p>
-      <span>© 2026 바람상점</span>
+      <div class="site-footer-content">
+        <address class="business-info">
+          <p class="business-info-primary">
+            <span>상호명 : 주식회사 바람상점</span>
+            <span class="business-info-separator" aria-hidden="true">|</span>
+            <span>대표 : 권익주</span>
+          </p>
+          <p>주소 : 전남광주통합특별시 서구 대남대로 465</p>
+          <p>사업자등록번호 : 111-22-33333</p>
+        </address>
+        <p class="footer-copyright">© 바람상점. All rights reserved.</p>
+      </div>
     </footer>
     <dialog
       class="cart-prompt"

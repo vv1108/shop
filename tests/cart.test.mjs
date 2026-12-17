@@ -78,3 +78,21 @@ test('머그컵 1개 + 파우치 1개 = 30,000원은 무료배송', () => {
     payable: 30000
   });
 });
+
+test('할인 후 합계와 배송비 기준을 계산', () => {
+  const discountedProducts = [
+    { ...products[0], price: 10800, originalPrice: 12000 },
+    { ...products[1], price: 16200, originalPrice: 18000 }
+  ];
+  const cart = [
+    { productId: 'P01', quantity: 1 },
+    { productId: 'P02', quantity: 1 }
+  ];
+
+  assert.deepEqual(summarize(cart, discountedProducts), {
+    subtotal: 30000,
+    discount: 3000,
+    shipping: 3000,
+    payable: 30000
+  });
+});

@@ -1,20 +1,97 @@
 import { filterProducts } from "./search.js";
 import { addItem } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
+import { applyPromotion, isPromotionActive } from "./pricing.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
 const count = document.querySelector("#count");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
+const heroScene = document.querySelector(".hero-scene");
+const heroVideo = document.querySelector(".hero-video");
+const mainVideo = document.querySelector("#main-video");
+const videoControl = document.querySelector("#video-control");
 const cartPrompt = document.querySelector("#cart-prompt");
 const continueShoppingButton = document.querySelector("#cart-prompt-continue");
 const goToCartButton = document.querySelector("#cart-prompt-go");
 const toast = document.querySelector(".toast");
 const backToTopButton = document.querySelector(".back-to-top");
+const reviewsTrack = document.querySelector("#reviews-track");
+const reviewControls = document.querySelectorAll("[data-review-direction]");
+const promotionBanner = document.querySelector(".promotion-banner");
 const state = { cart: [] };
 
 const formatPrice = (price) => `${new Intl.NumberFormat("ko-KR").format(price)}원`;
+
+if (reviewsTrack) {
+  function updateReviewControls() {
+    const maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+    reviewControls.forEach((button) => {
+      button.disabled = Number(button.dataset.reviewDirection) < 0
+        ? reviewsTrack.scrollLeft <= 1
+        : reviewsTrack.scrollLeft >= maxScroll - 1;
+    });
+  }
+
+  reviewControls.forEach((button) => {
+    button.addEventListener("click", () => {
+      const firstCard = reviewsTrack.querySelector(".review-card");
+      if (!firstCard) return;
+
+      const gap = Number.parseFloat(getComputedStyle(reviewsTrack).gap) || 0;
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      reviewsTrack.scrollBy({
+        left: (firstCard.getBoundingClientRect().width + gap) * Number(button.dataset.reviewDirection),
+        behavior,
+      });
+    });
+  });
+
+  reviewsTrack.addEventListener("scroll", updateReviewControls, { passive: true });
+  window.addEventListener("resize", updateReviewControls);
+  updateReviewControls();
+}
+
+function updateVideoControl() {
+  const isPlaying = !mainVideo.paused;
+  videoControl.textContent = isPlaying ? "❚❚" : "▶";
+  videoControl.setAttribute("aria-label", isPlaying ? "영상 일시정지" : "영상 재생");
+}
+
+mainVideo.addEventListener("loadeddata", () => {
+  heroVideo.classList.add("is-ready");
+  heroScene.setAttribute("aria-hidden", "true");
+  videoControl.hidden = false;
+  updateVideoControl();
+});
+
+mainVideo.addEventListener("error", () => {
+  heroVideo.classList.remove("is-ready");
+  heroScene.removeAttribute("aria-hidden");
+  videoControl.hidden = true;
+  console.warn("메인 영상을 불러오지 못해 가상 장면을 표시합니다.", mainVideo.error);
+});
+
+mainVideo.addEventListener("play", updateVideoControl);
+mainVideo.addEventListener("pause", updateVideoControl);
+
+videoControl.addEventListener("click", () => {
+  if (mainVideo.paused) {
+    mainVideo.play().catch((error) => {
+      console.error("메인 영상을 재생하지 못했습니다.", error);
+    });
+  } else {
+    mainVideo.pause();
+  }
+});
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  mainVideo.removeAttribute("autoplay");
+  mainVideo.pause();
+}
 
 backToTopButton.addEventListener("click", () => {
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -61,9 +138,26 @@ function createProductCard(product) {
   const bottom = document.createElement("div");
   bottom.className = "product-bottom";
 
+  const priceGroup = document.createElement("div");
+  priceGroup.className = "product-price-group";
+
   const price = document.createElement("p");
   price.className = "product-price";
   price.textContent = formatPrice(product.price);
+
+  if (product.price < product.originalPrice) {
+    const originalPrice = document.createElement("del");
+    originalPrice.className = "product-original-price";
+    originalPrice.textContent = formatPrice(product.originalPrice);
+
+    const saleBadge = document.createElement("span");
+    saleBadge.className = "product-sale-badge";
+    saleBadge.textContent = "10% 할인";
+    price.classList.add("product-price--sale");
+    priceGroup.append(originalPrice, price, saleBadge);
+  } else {
+    priceGroup.append(price);
+  }
 
   const addButton = document.createElement("button");
   addButton.className = "add-button";
@@ -72,7 +166,7 @@ function createProductCard(product) {
   addButton.dataset.productName = product.name;
   addButton.textContent = `담기`;
 
-  bottom.append(price, addButton);
+  bottom.append(priceGroup, addButton);
   info.append(id, name, bottom);
   card.append(art, info);
   return card;
@@ -121,7 +215,13 @@ async function loadProducts() {
       showMessage("");
     }
 
-    const restoredCart = loadCart(localStorage, originalProducts);
+    const promotionDate = new Date();
+    const catalogProducts = applyPromotion(originalProducts, promotionDate);
+    if (promotionBanner) {
+      promotionBanner.hidden = !isPromotionActive(promotionDate);
+    }
+
+    const restoredCart = loadCart(localStorage, catalogProducts);
     state.cart = restoredCart.cart;
     if (restoredCart.warning) {
       showMessage(restoredCart.warning, "error-message");
@@ -168,7 +268,7 @@ async function loadProducts() {
       return true;
     }
 
-    renderProducts(originalProducts);
+    renderProducts(catalogProducts);
     renderCartCount();
     updateBackToTopVisibility();
 
@@ -177,7 +277,7 @@ async function loadProducts() {
     }
 
     searchInput.addEventListener("input", () => {
-      const filteredProducts = filterProducts(originalProducts, searchInput.value);
+      const filteredProducts = filterProducts(catalogProducts, searchInput.value);
       if (filteredProducts.length === 0) {
         showMessage("검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.", "loading-message");
       } else {
@@ -189,7 +289,7 @@ async function loadProducts() {
     resetButton.addEventListener("click", () => {
       searchInput.value = "";
       showMessage("");
-      renderProducts(originalProducts);
+      renderProducts(catalogProducts);
     });
 
     productList.addEventListener("click", (event) => {

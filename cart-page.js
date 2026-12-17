@@ -1,5 +1,6 @@
 import { removeItem, setQuantity, summarize } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
+import { applyPromotion } from "./pricing.js";
 
 const cartList = document.querySelector("#cart");
 const cartEmpty = document.querySelector("#cart-empty");
@@ -45,7 +46,27 @@ function renderCart() {
 
     const row = document.createElement("li");
     const productInfo = document.createElement("p");
-    productInfo.textContent = `${product.name} · ${formatPrice(product.price)}`;
+    productInfo.className = "cart-item-info";
+
+    const productName = document.createElement("span");
+    productName.className = "cart-item-name";
+    productName.textContent = product.name;
+
+    const prices = document.createElement("span");
+    prices.className = "cart-item-prices";
+    if (product.price < product.originalPrice) {
+      const originalPrice = document.createElement("del");
+      originalPrice.textContent = formatPrice(product.originalPrice);
+      prices.append(originalPrice);
+    }
+
+    const currentPrice = document.createElement("span");
+    currentPrice.className = product.price < product.originalPrice
+      ? "cart-item-price--sale"
+      : "cart-item-price";
+    currentPrice.textContent = formatPrice(product.price);
+    prices.append(currentPrice);
+    productInfo.append(productName, prices);
 
     const quantityLabel = document.createElement("label");
     const quantityInput = document.createElement("input");
@@ -75,8 +96,11 @@ function renderCart() {
   cartList.replaceChildren(...rows);
   cartEmpty.hidden = state.cart.length > 0;
   const totals = summarize(state.cart, products);
+  const discountText = totals.discount > 0
+    ? ` · 할인 -${formatPrice(totals.discount)}`
+    : "";
   cartSummary.textContent =
-    `소계 ${formatPrice(totals.subtotal)} · 배송비 ${formatPrice(totals.shipping)} · 합계 ${formatPrice(totals.payable)}`;
+    `소계 ${formatPrice(totals.subtotal)}${discountText} · 배송비 ${formatPrice(totals.shipping)} · 합계 ${formatPrice(totals.payable)}`;
 
   const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
   cartCount.textContent = String(itemCount);
@@ -118,9 +142,10 @@ async function loadCartPage() {
       return;
     }
 
-    products = productData.filter(
+    const validProducts = productData.filter(
       (product) => product && Number.isInteger(product.price) && product.price >= 0
     );
+    products = applyPromotion(validProducts);
     const restoredCart = loadCart(localStorage, products);
     state.cart = restoredCart.cart;
     if (restoredCart.warning) {

@@ -1,5 +1,7 @@
 [
-  { "id": "P01", "name": "머그컵", "price": 12000, "image": "./images/product-mug.jpg" },
-  { "id": "P02", "name": "파우치", "price": 18000, "image": "./images/product-pouch.jpg" },
-  { "id": "P03", "name": "노트", "price": 5000, "image": "./images/product-notebook.jpg" }
+  { "id": "P01", "name": "머그컵", "price": 12000, "image": "./images/product-mug.png" },
+  { "id": "P02", "name": "파우치", "price": 18000, "image": "./images/product-pouch.png" },
+  { "id": "P03", "name": "노트", "price": 5000, "image": "./images/product-notebook.png" },
+  { "id": "P04", "name": "트레이", "price": 16500, "image": "./images/product-tray.png" },
+  { "id": "P05", "name": "스프링노트", "price": 3000, "image": "./images/product-notebook2.png" }
 ]

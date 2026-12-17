@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f7f2">
+    <meta name="theme-color" content="#FBF6EF">
     <title>장바구니 | 바람상점</title>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./cart-page.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./index.html" aria-label="바람상점 홈">바람상점<span>.</span></a>
+      <a class="brand" href="./index.html" aria-label="바람상점 홈"><img src="./images/logo.png" alt=""></a>
       <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="./index.html#story">바람상점</a>
         <a href="./index.html#products">상품</a>
-        <a href="./index.html#story">우리 이야기</a>
       </nav>
       <a class="cart-link" href="./cart.html" aria-current="page" aria-label="장바구니, 0개">
         장바구니 <span class="cart-count" aria-hidden="true">0</span>
@@ -38,9 +38,18 @@
     </main>
 
     <footer class="site-footer">
-      <a class="brand" href="./index.html">바람상점<span>.</span></a>
-      <p>작은 물건으로 일상에 산뜻한 바람을.</p>
-      <span>© 2026 바람상점</span>
+      <div class="site-footer-content">
+        <address class="business-info">
+          <p class="business-info-primary">
+            <span>상호명 : 주식회사 바람상점</span>
+            <span class="business-info-separator" aria-hidden="true">|</span>
+            <span>대표 : 권익주</span>
+          </p>
+          <p>주소 : 전남광주통합특별시 서구 대남대로 465</p>
+          <p>사업자등록번호 : 111-22-33333</p>
+        </address>
+        <p class="footer-copyright">© 바람상점. All rights reserved.</p>
+      </div>
     </footer>
     <button class="back-to-top" type="button" aria-label="맨 위로 이동">↑</button>
   </body>
