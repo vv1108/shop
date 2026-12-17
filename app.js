@@ -7,6 +7,9 @@ const message = document.querySelector("#message");
 const count = document.querySelector("#count");
 const cartCount = document.querySelector(".cart-count");
 const cartLink = document.querySelector(".cart-link");
+const cartPrompt = document.querySelector("#cart-prompt");
+const continueShoppingButton = document.querySelector("#cart-prompt-continue");
+const goToCartButton = document.querySelector("#cart-prompt-go");
 const toast = document.querySelector(".toast");
 const backToTopButton = document.querySelector(".back-to-top");
 const state = { cart: [] };
@@ -87,6 +90,14 @@ function renderProducts(productsToRender) {
 
 async function loadProducts() {
   let toastTimer;
+  let addedProductName = "";
+
+  function showAddedToast() {
+    toast.textContent = `${addedProductName}을(를) 장바구니에 담았어요.`;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
+  }
 
   try {
     const response = await fetch("./products.json");
@@ -118,6 +129,15 @@ async function loadProducts() {
 
     const searchInput = document.querySelector("#search");
     const resetButton = document.querySelector("#reset");
+
+    continueShoppingButton.addEventListener("click", () => {
+      cartPrompt.close();
+      showAddedToast();
+    });
+
+    goToCartButton.addEventListener("click", () => {
+      window.location.href = cartLink.href;
+    });
 
     function renderCartCount() {
       const itemCount = state.cart.reduce((total, item) => total + item.quantity, 0);
@@ -179,10 +199,8 @@ async function loadProducts() {
       const added = update(() => addItem(state.cart, button.dataset.productId, 1));
       if (!added) return;
 
-      toast.textContent = `${button.dataset.productName}을(를) 장바구니에 담았어요.`;
-      toast.classList.add("is-visible");
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
+      addedProductName = button.dataset.productName;
+      cartPrompt.showModal();
     });
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);

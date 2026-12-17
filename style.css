@@ -866,6 +866,86 @@ a {
   margin: 0;
 }
 
+.cart-prompt {
+  width: min(440px, calc(100% - 32px));
+  max-width: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: 0 24px 70px rgba(25, 45, 33, 0.24);
+  font: inherit;
+}
+
+.cart-prompt::backdrop {
+  background: rgba(26, 41, 31, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.cart-prompt-content {
+  padding: 32px;
+}
+
+.cart-prompt-eyebrow {
+  margin: 0 0 10px;
+  color: var(--bronze);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.cart-prompt h2 {
+  margin: 0;
+  color: #263b30;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+
+.cart-prompt-content > p:last-of-type {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cart-prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.cart-prompt-button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.cart-prompt-button--secondary {
+  background: var(--paper);
+  color: var(--green);
+}
+
+.cart-prompt-button--secondary:hover {
+  background: #e8ede6;
+}
+
+.cart-prompt-button--primary {
+  background: var(--green);
+  color: white;
+}
+
+.cart-prompt-button--primary:hover {
+  background: #183728;
+}
+
 .toast {
   position: fixed;
   z-index: 5;
@@ -1155,6 +1235,15 @@ a {
   .add-button {
     padding: 7px;
     font-size: 10px;
+  }
+
+  .cart-prompt-content {
+    padding: 26px 22px;
+  }
+
+  .cart-prompt-actions {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .site-footer {

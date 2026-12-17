@@ -92,6 +92,26 @@
       <p>작은 물건으로 일상에 산뜻한 바람을.</p>
       <span>© 2026 바람상점</span>
     </footer>
+    <dialog
+      class="cart-prompt"
+      id="cart-prompt"
+      aria-labelledby="cart-prompt-title"
+      aria-describedby="cart-prompt-description"
+    >
+      <div class="cart-prompt-content">
+        <p class="cart-prompt-eyebrow">상품을 담았어요</p>
+        <h2 id="cart-prompt-title">장바구니로 이동할까요?</h2>
+        <p id="cart-prompt-description">담은 상품을 장바구니에서 확인할 수 있어요.</p>
+        <div class="cart-prompt-actions">
+          <button class="cart-prompt-button cart-prompt-button--secondary" id="cart-prompt-continue" type="button">
+            계속 쇼핑하기
+          </button>
+          <button class="cart-prompt-button cart-prompt-button--primary" id="cart-prompt-go" type="button">
+            장바구니 보기
+          </button>
+        </div>
+      </div>
+    </dialog>
     <div class="toast" role="status" aria-live="polite"></div>
     <button class="back-to-top" type="button" aria-label="맨 위로 이동">↑</button>
   </body>
