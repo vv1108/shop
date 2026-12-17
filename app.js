@@ -61,19 +61,24 @@ function updateVideoControl() {
   videoControl.setAttribute("aria-label", isPlaying ? "영상 일시정지" : "영상 재생");
 }
 
-mainVideo.addEventListener("loadeddata", () => {
+function handleVideoLoadedData() {
+  heroVideo.classList.remove("is-error");
   heroVideo.classList.add("is-ready");
   heroScene.setAttribute("aria-hidden", "true");
   videoControl.hidden = false;
   updateVideoControl();
-});
+}
 
-mainVideo.addEventListener("error", () => {
+function handleVideoError() {
   heroVideo.classList.remove("is-ready");
+  heroVideo.classList.add("is-error");
   heroScene.removeAttribute("aria-hidden");
   videoControl.hidden = true;
   console.warn("메인 영상을 불러오지 못해 가상 장면을 표시합니다.", mainVideo.error);
-});
+}
+
+mainVideo.addEventListener("loadeddata", handleVideoLoadedData);
+mainVideo.addEventListener("error", handleVideoError);
 
 mainVideo.addEventListener("play", updateVideoControl);
 mainVideo.addEventListener("pause", updateVideoControl);
@@ -91,6 +96,12 @@ videoControl.addEventListener("click", () => {
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   mainVideo.removeAttribute("autoplay");
   mainVideo.pause();
+}
+
+if (mainVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+  handleVideoLoadedData();
+} else if (mainVideo.error) {
+  handleVideoError();
 }
 
 backToTopButton.addEventListener("click", () => {
